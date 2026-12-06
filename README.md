@@ -71,3 +71,16 @@ s = load_umsatz("data/raw/45212-0004_de.csv")
 ## Lizenz
 
 Code: MIT (siehe `LICENSE`). Daten: © Statistisches Bundesamt (Destatis), dl-de/by-2-0.
+
+## Vortrag 2: Klassische ML-Methoden für Zeitreihen (T4)
+
+Festlegungen vor jeder Analyse (Stand: 06.12.2026). Sie werden nach Sichtung von Ergebnissen nicht geändert.
+
+1. **Daten und Split:** gleiche Reihe und gleicher Split wie in Vortrag 1 (368 Monate Training bis 08/2024, 24 Monate Test), über `src.evaluation.train_test_split`. Die Testmenge wird nur in der Schlussauswertung einmal verwendet.
+2. **Metriken:** RMSE als Hauptkriterium, MAE und MAPE ergänzend, Fehler e = ŷ − y. Vergleichswerte aus Vortrag 1 bleiben unverändert: Seasonal Naive 3,28, Holt-Winters 2,44, SARIMA(1,0,1)(2,1,2)₁₂ 3,33.
+3. **Modelle:** lineare Regression (OLS) und XGBoost.
+4. **Features:** nur Informationen aus der Vergangenheit (kausal). Kandidaten: Lags (1, 2, 3, 12, 24), gleitende Mittelwerte und Standardabweichungen über 3 und 12 Monate (um einen Monat verschoben), Kalendermonat, linearer Trend, Oster-Indikator.
+5. **Zielgröße:** lineare Regression auf dem Niveau yₜ; XGBoost auf der saisonalen Differenz yₜ − yₜ₋₁₂, weil Bäume nicht über den Wertebereich der Trainingsdaten hinaus extrapolieren.
+6. **Mehrschrittprognose:** rekursiv über 24 Monate; Prognosen ersetzen fehlende Werte in den Lag-Features.
+7. **Auswahl von Features und Hyperparametern:** nur per Rolling Origin innerhalb der Trainingsdaten. Ursprünge 08/2016 bis 08/2022 (7 Ursprünge, expandierendes Fenster), Horizont 24 Monate, Kriterium: mittlerer RMSE über alle Ursprünge.
+8. **Reproduzierbarkeit:** `random_state = 42`; ein automatischer Test prüft, dass kein Feature Informationen aus der Zukunft enthält.

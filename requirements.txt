@@ -5,3 +5,5 @@ statsmodels>=0.14
 jupyter
 nbstripout
 pytest
+scikit-learn>=1.4
+xgboost>=2.0
