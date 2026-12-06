@@ -16,3 +16,4 @@ Thumbs.db
 
 # Abgeleitete Daten (werden aus data/raw neu erzeugt)
 data/processed/
+anaconda_projects/
